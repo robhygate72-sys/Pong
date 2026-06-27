@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gmail Summariser</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 700px; margin: 80px auto; padding: 0 20px; color: #222; }
+    h1 { font-size: 2rem; margin-bottom: 0.25rem; }
+    p.sub { color: #555; margin-bottom: 2rem; }
+    .btn {
+      display: inline-block; padding: 12px 28px; border-radius: 8px;
+      background: #4f46e5; color: #fff; text-decoration: none;
+      font-size: 1rem; font-weight: 600;
+    }
+    .btn:hover { background: #4338ca; }
+    .btn.secondary { background: #e5e7eb; color: #222; }
+    .btn.secondary:hover { background: #d1d5db; }
+  </style>
+</head>
+<body>
+  <h1>Gmail Summariser</h1>
+  <p class="sub">Connect your Gmail account and get AI-powered summaries of your 10 newest emails.</p>
+  {% if logged_in %}
+    <a class="btn" href="/summarize">Summarise my emails</a>
+    &nbsp;
+    <a class="btn secondary" href="/logout">Log out</a>
+  {% else %}
+    <a class="btn" href="/login">Connect Gmail</a>
+  {% endif %}
+</body>
+</html>
