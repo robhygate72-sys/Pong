@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: gmail-summariser
+    runtime: python
+    buildCommand: pip install -r gmail_summarizer/requirements.txt
+    startCommand: python gmail_summarizer/app.py
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: GMAIL_CREDENTIALS_FILE
+        value: gmail_summarizer/credentials.json
